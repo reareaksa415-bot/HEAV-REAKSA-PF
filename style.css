@@ -1,0 +1,74 @@
+@font-face{font-family:Mustang;src:url(fonts/mustang.ttf)}
+@font-face{font-family:Kbach;src:url(fonts/kbach.ttf)}
+:root{--ink:#06263f;--blue:#0a63d8;--cyan:#12cfe8;--white:#fff;--grad:linear-gradient(120deg,var(--cyan),var(--blue))}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:'Kantumruy Pro',sans-serif;line-height:1.8;color:var(--ink);overflow-x:hidden;
+  background:linear-gradient(135deg,#fff,#d8f7fc,#cfe2ff,#fff);background-size:300% 300%;animation:sky 16s ease infinite}
+@keyframes sky{50%{background-position:100% 100%}}
+a{color:inherit;text-decoration:none}
+#bar{position:fixed;top:0;left:0;height:4px;width:100%;background:var(--grad);transform-origin:left;transform:scaleX(0);z-index:20}
+header{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:12px 6%;background:#ffffffb8;backdrop-filter:blur(14px)}
+.logo{font:1.8rem Mustang,cursive;color:var(--blue)}
+nav{display:flex;gap:28px}
+nav a{position:relative;transition:color .3s}
+nav a::after{content:"";position:absolute;left:0;bottom:-3px;width:100%;height:2px;background:var(--grad);transform:scaleX(0);transition:transform .35s}
+nav a:hover,nav a.on{color:var(--blue)}
+nav a:hover::after,nav a.on::after{transform:scaleX(1)}
+#menu{display:none;border:0;background:none;font-size:1.6rem;color:var(--blue)}
+section{max-width:1180px;margin:auto;padding:90px 6%}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;min-height:90vh}
+h1{font:400 clamp(4rem,10vw,8rem)/1.05 Mustang,cursive;padding:.1em 0;
+  background:linear-gradient(100deg,var(--blue),var(--cyan),var(--blue));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font:400 clamp(2rem,5vw,3rem)/1.8 Kbach,'Kantumruy Pro';color:var(--blue);margin-bottom:28px;text-align:center}
+.role{font-size:1.4rem;font-weight:700;margin-bottom:8px}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.btn{padding:12px 28px;border-radius:40px;background:var(--grad);color:var(--white);font-weight:600;box-shadow:0 10px 24px #0a63d840;transition:transform .3s,box-shadow .3s}
+.btn.light{background:var(--white);color:var(--blue)}
+.btn:hover{transform:translateY(-4px);box-shadow:0 16px 32px #0a63d866}
+.portrait{position:relative;justify-self:center;width:min(100%,400px)}
+.portrait::before{content:"";position:absolute;inset:14% 0 0;background:var(--grad);border-radius:200px 200px 24px 24px}
+.portrait img{position:relative;display:block;width:100%;transition:transform .5s}
+.portrait:hover img{transform:scale(1.04)}
+.frame{position:absolute;inset:-12px;border:1.5px solid var(--blue)}
+.frame i{position:absolute;width:11px;height:11px;background:#fff;border:1.5px solid var(--blue)}
+.frame i:nth-child(1){top:-6px;left:-6px}.frame i:nth-child(2){top:-6px;right:-6px}
+.frame i:nth-child(3){bottom:-6px;left:-6px}.frame i:nth-child(4){bottom:-6px;right:-6px}
+.chip,.app{display:grid;place-items:center;width:58px;height:58px;border-radius:14px;font-size:1.4rem;font-weight:700}
+.chip{position:absolute;animation:float 4s ease-in-out infinite;box-shadow:0 10px 24px #06263f40}
+.c1,.ps{background:#001e36;color:#31a8ff}.c2,.ai{background:#330000;color:#ff9a00}.c3,.pr{background:#00005b;color:#9999ff}
+.c1{left:-20px;top:30%}.c2{right:-18px;top:18%;animation-delay:1s!important}.c3{right:0;bottom:12%;animation-delay:2s!important}
+@keyframes float{50%{transform:translateY(-16px) rotate(6deg)}}
+.glass,.card{background:#ffffffb3;border:1px solid #fff;border-radius:22px;padding:28px;box-shadow:0 14px 40px #0a63d81a;backdrop-filter:blur(10px)}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.card:hover{border-color:var(--cyan);box-shadow:0 22px 48px #0a63d840}
+.card h3{color:var(--blue);margin:8px 0;overflow-wrap:anywhere}.card p{overflow-wrap:anywhere}
+.filters{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:30px}
+.filters button{font:inherit;padding:6px 22px;border-radius:30px;border:1px solid var(--blue);background:#fff;color:var(--blue);cursor:pointer;transition:.3s}
+.filters button:hover{transform:translateY(-3px)}.filters button.on{background:var(--grad);color:#fff;border-color:transparent}
+#gallery{columns:3 260px;column-gap:18px}
+.work{display:block;width:100%;margin-bottom:18px;padding:0;border:0;border-radius:18px;overflow:hidden;cursor:zoom-in;position:relative;break-inside:avoid}
+.work img{display:block;width:100%;transition:transform .6s}
+.work span{position:absolute;inset:auto 0 0;padding:28px 14px 10px;color:#fff;font:600 1rem 'Kantumruy Pro';background:linear-gradient(transparent,#06263fe6);transform:translateY(100%);transition:transform .4s}
+.work:hover img,.work:focus-visible img{transform:scale(1.08)}
+.work:hover span,.work:focus-visible span{transform:none}
+.work.hide{display:none}
+.work.pop{animation:pop .5s}
+@keyframes pop{from{opacity:0;scale:.85}}
+dialog{margin:auto;border:0;background:none;text-align:center;color:#fff;max-width:92vw}
+dialog[open]{animation:pop .4s}
+dialog::backdrop{background:#06263fe6}
+dialog img{display:block;max-width:100%;max-height:78vh;margin:auto;border-radius:12px}
+dialog button{font-size:1.4rem;background:#fff;border:0;border-radius:50%;width:42px;height:42px;margin-bottom:8px;cursor:pointer}
+footer{text-align:center;padding:30px;background:var(--grad);color:#fff}
+.js .reveal{opacity:0;translate:0 45px;transition:opacity .8s,translate .8s,transform .3s,box-shadow .3s}
+.js .reveal.show{opacity:1;translate:none}
+@media(max-width:800px){
+  #menu{display:block}
+  nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:center;background:#fff;padding:16px;gap:12px;opacity:0;visibility:hidden;translate:0 -12px;transition:.3s}
+  nav.open{opacity:1;visibility:visible;translate:none}
+  .hero,.about{grid-template-columns:1fr}.hero{text-align:center}.actions{justify-content:center}
+  .portrait{width:min(80%,340px)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .reveal{opacity:1;translate:none}}
